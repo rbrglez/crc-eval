@@ -1,0 +1,66 @@
+CAPI=2:
+################################################################################
+# Header
+################################################################################
+name: "rbrglez:crc-eval:crc-develop-eval:0.1.0"
+description: "Evaluate"
+
+################################################################################
+# Filesets
+################################################################################
+filesets:
+  rtl_files:
+    depend:
+      - "open-logic:open-logic:base-develop:4.1.0"
+      - "^rbrglez:crc-eval:reduce:0.1.0"
+    files:
+      - "rtl/crc_develop_eval.vhd"
+    file_type: "vhdlSource-2008"
+
+  constraint_files:
+    files:
+      - "constraints/a7_35.xdc"
+    file_type: "xdc"
+
+################################################################################
+# Parameters
+################################################################################
+parameters:
+  G_DATA_WIDTH:
+    datatype    : int
+    description : Data Width
+    paramtype   : generic
+
+  G_CRC_NAME:
+    datatype    : str
+    description : CRC Name
+    paramtype   : generic
+
+  G_BYTE_ORDER:
+    datatype    : str
+    description : Byte Order
+    paramtype   : generic
+
+################################################################################
+# Targets
+################################################################################
+targets:
+  default: &default
+    filesets:
+      - "rtl_files"
+      - "constraint_files"
+
+  project:
+    <<: *default
+    parameters:
+      - "G_DATA_WIDTH"
+      - "G_CRC_NAME"
+      - "G_BYTE_ORDER"
+    toplevel:
+      - "crc_eval"
+    default_tool: "vivado"
+    tools:
+      vivado:
+        source_mgmt_mode: "All"
+        part: "xc7a35ticsg324-1L"
+        jobs: 16
